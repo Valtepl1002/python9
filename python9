@@ -1,0 +1,40 @@
+import json
+
+# Створимо список пасажирів
+passengers = [
+    {"surname": "Іваненко", "items": 3, "weight": 12.5},
+    {"surname": "Петренко", "items": 1, "weight": 4.2},
+    {"surname": "Сидоренко", "items": 2, "weight": 7.8},
+    {"surname": "Мельник", "items": 4, "weight": 30.1},
+    {"surname": "Коваль", "items": 5, "weight": 26.4},
+    {"surname": "Шевченко", "items": 1, "weight": 2.9},
+    {"surname": "Бондар", "items": 3, "weight": 18.7},
+    {"surname": "Ткаченко", "items": 2, "weight": 24.9},
+    {"surname": "Кравчук", "items": 4, "weight": 5.0},
+    {"surname": "Олійник", "items": 3, "weight": 28.3}
+]
+
+# Збережемо ці дані у JSON файл
+with open("passengers.json", "w", encoding="utf-8") as f:
+    json.dump(passengers, f, ensure_ascii=False, indent=4)
+
+print("Дані збережено у файл passengers.json\n")
+
+# Обробка даних
+# а) Прізвища пасажирів, які мають більше двох речей
+more_than_two_items = [p["surname"] for p in passengers if p["items"] > 2]
+
+# б) Кількість пасажирів за категоріями ваги
+less_5 = len([p for p in passengers if p["weight"] < 5])
+between_5_25 = len([p for p in passengers if 5 <= p["weight"] <= 25])
+more_25 = len([p for p in passengers if p["weight"] > 25])
+
+# Виведення результатів
+print("Пасажири, які мають більше двох речей:")
+for name in more_than_two_items:
+    print(" -", name)
+
+print("\nКількість пасажирів за категоріями ваги багажу:")
+print(f" < 5 кг: {less_5}")
+print(f" 5–25 кг: {between_5_25}")
+print(f" > 25 кг: {more_25}")
